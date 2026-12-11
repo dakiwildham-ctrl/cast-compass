@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover your next favourite TV show through the actors you love.">
+  <title>Cast Compass | Discover shows through their cast</title>
+  <link rel="preconnect" href="https://api.tvmaze.com">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Cast Compass home"><span class="brand-mark">✦</span> CAST<span>COMPASS</span></a>
+    <p class="header-note">Find your next show through familiar faces.</p>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR NEXT BINGE STARTS HERE</p>
+      <h1 id="page-title">Follow the <span>cast.</span><br>Find your next favourite.</h1>
+      <p class="intro-copy">Search for a television show, choose an actor you recognise, and explore the other shows they have appeared in.</p>
+    </section>
+
+    <section class="search-panel panel" aria-labelledby="search-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">STEP 01</p><h2 id="search-heading">Find a show</h2></div>
+        <span class="step-pill">Search TVmaze</span>
+      </div>
+      <form id="search-form" role="search">
+        <label for="show-search">TV show title</label>
+        <div class="search-row">
+          <input id="show-search" name="show" type="search" placeholder="Try The Office, Friends, or Doctor Who..." autocomplete="off" required>
+          <button class="primary-button" type="submit">Search shows <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <p id="search-status" class="status" role="status" aria-live="polite">Enter a title to get started.</p>
+      <div id="search-results" class="results-grid" aria-label="Show search results"></div>
+    </section>
+
+    <section id="selected-section" class="selected-section" aria-labelledby="selected-heading" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">STEP 02</p><h2 id="selected-heading">Your selected show</h2></div>
+        <span id="selected-count" class="step-pill">Cast loading</span>
+      </div>
+      <article id="show-summary" class="show-summary panel"></article>
+    </section>
+
+    <section id="discovery-section" class="discovery-section" aria-labelledby="discovery-heading" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">STEP 03</p><h2 id="discovery-heading">Discover through the cast</h2></div>
+        <span class="step-pill">Cast connections</span>
+      </div>
+      <p class="section-intro">Choose an actor to see other television shows they have appeared in.</p>
+      <div class="discovery-layout">
+        <div class="cast-column panel">
+          <div class="subheading-row"><h3>Who's in the show?</h3><span id="cast-total" class="muted"></span></div>
+          <div id="cast-list" class="cast-list"></div>
+        </div>
+        <div class="connections-column panel">
+          <div class="subheading-row"><div><h3 id="connections-title">Cast connection map</h3><p id="connections-hint" class="muted">Select a cast member to explore their credits.</p></div></div>
+          <div class="canvas-wrap">
+            <canvas id="connection-canvas" width="720" height="360" role="img" aria-label="A visual map of the selected actor and their other television shows."></canvas>
+          </div>
+          <p id="canvas-equivalent" class="canvas-equivalent">Text equivalent: No cast member selected yet.</p>
+          <div id="related-status" class="status" role="status" aria-live="polite">Select an actor to load their other shows.</div>
+          <div id="related-shows" class="related-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Show and cast information provided by <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVmaze</a>. Data is loaded live from the <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">TVmaze API</a>.</p>
+      <p>Cast Compass · A television discovery project</p>
+    </footer>
+  </main>
+</body>
+</html>
